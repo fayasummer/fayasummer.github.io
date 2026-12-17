@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fayas Ummer M | Cybersecurity Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071426;--panel:#0d2038;--line:#1e3d61;--text:#e6f1ff;--mute:#9ab3d1;--cyan:#3fe0ff;--amber:#ffb547;--head:"Chakra Petch",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.35}
+a{color:var(--cyan)}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+nav{display:flex;gap:22px;flex-wrap:wrap;padding:20px 0}
+nav a{text-decoration:none}
+h1,h2,h3{font-family:var(--head);line-height:1.15}
+h1{font-size:clamp(2.4rem,7vw,4.6rem)}
+h2{font-size:1.9rem;margin-bottom:22px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;min-height:78vh}
+#type{font:600 1.2rem var(--head);color:var(--cyan);min-height:2em;margin:12px 0}
+.btn{display:inline-block;margin:22px 12px 0 0;padding:11px 20px;border:1px solid var(--cyan);border-radius:4px;text-decoration:none;transition:.2s}
+.btn:hover,.btn:focus-visible{background:var(--cyan);color:var(--bg);box-shadow:0 0 24px #3fe0ff88}
+.radar{width:min(100%,360px);aspect-ratio:1;margin:auto;border-radius:50%;position:relative;border:1px solid var(--line);background:repeating-radial-gradient(circle,transparent 0 58px,var(--line) 59px 60px)}
+.radar::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#3fe0ff77,transparent 70deg);animation:spin 4s linear infinite;transform-origin:center}
+.blip{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px var(--amber);animation:ping 4s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%,100%{opacity:.15}15%{opacity:1}}
+section{padding:60px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;transition:.25s}
+.card:hover{border-color:var(--cyan);transform:translateY(-4px)}
+.card h3{margin-bottom:8px;font-size:1.15rem}
+.card p,.mute{color:var(--mute)}
+.job{border-left:2px solid var(--cyan);padding-left:20px;margin-bottom:30px}
+.job ul{padding-left:18px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.tags li{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:6px 12px}
+.js .reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.js .reveal.on{opacity:1;transform:none}
+.cases{display:grid;gap:14px;margin-top:18px}
+.case:hover{transform:none}
+summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+summary::after{content:"+";margin-left:auto;font:700 1.5rem var(--head);color:var(--cyan)}
+[open]>summary::after{content:"\2212"}
+.case h3{margin:0}
+.tag{color:var(--amber);border:1px solid var(--amber);border-radius:4px;padding:2px 8px;font-size:.8rem}
+.case p{margin-top:12px;max-width:70ch}
+.flow{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin-top:16px}
+.flow li{border:1px solid var(--cyan);border-radius:4px;padding:6px 12px;font-size:.9rem;position:relative}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:10px;height:1px;background:var(--cyan)}
+[open] .flow li{animation:light .5s var(--d) both}
+@keyframes light{from{opacity:.15;box-shadow:0 0 0 #3fe0ff}50%{box-shadow:0 0 18px #3fe0ff}to{opacity:1}}
+footer{padding:30px 0 50px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:30px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav><a href="#work">Case studies</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<header class="hero">
+  <div>
+    <h1>Fayas Ummer M</h1>
+    <div id="type">Security Operations Engineer</div>
+    <p class="mute">7+ years detecting, investigating and containing threats. I work L2 escalations at an MSSP serving Australian enterprise clients, based in Kerala, India.</p>
+    <a class="btn" href="#work">View my work</a><a class="btn" href="#contact">Contact me</a>
+  </div>
+  <div class="radar" aria-hidden="true">
+    <i class="blip" style="top:24%;left:66%"></i><i class="blip" style="top:62%;left:28%;animation-delay:1.6s"></i><i class="blip" style="top:70%;left:68%;animation-delay:2.7s"></i>
+  </div>
+</header>
+
+<section id="work" class="reveal">
+<h2>Case studies</h2>
+<p class="mute">Select a case to trace the response. Client details are removed.</p>
+<div class="cases">
+<details class="card case" open><summary><span class="tag">Active threat</span><h3>ClickFix: stopping a paste-and-run attack</h3></summary><p>ClickFix lures trick users into running a malicious command themselves. I investigated the alert with Defender advanced hunting, contained it and reported the indicators to the client.</p><ol class="flow"><li style="--d:0.0s">Hunt with KQL</li><li style="--d:0.25s">Disable account and revoke sessions</li><li style="--d:0.5s">Isolate endpoint</li><li style="--d:0.75s">Block domain</li><li style="--d:1.0s">Check sign-in logs</li></ol></details>
+<details class="card case"><summary><span class="tag">Critical vulnerability</span><h3>NemesIIS (CVE-2026-142748)</h3></summary><p>Worked on the response to this actively exploited ASP.NET flaw on Microsoft IIS, which allows remote code execution without authentication (CVSS 9.8).</p><ol class="flow"><li style="--d:0.0s">Disclosure</li><li style="--d:0.25s">Assess exposure</li><li style="--d:0.5s">Remediate</li><li style="--d:0.75s">Watch for exploitation</li></ol></details>
+<details class="card case"><summary><span class="tag">Migration, completed</span><h3>Sophos to Defender for Endpoint</h3></summary><p>Moved endpoint protection from Sophos to Microsoft Defender, matching policies and validating with a pilot before cutover.</p><ol class="flow"><li style="--d:0.0s">Map policies</li><li style="--d:0.25s">Build pilot groups</li><li style="--d:0.5s">Validate</li><li style="--d:0.75s">Cut over</li></ol></details>
+<details class="card case"><summary><span class="tag">Onboarding</span><h3>Security platform rollouts</h3></summary><p>Onboarded clients to SentinelOne, Microsoft Defender, Tenable and KnowBe4: endpoint protection, vulnerability visibility and phishing awareness.</p><ol class="flow"><li style="--d:0.0s">Scope</li><li style="--d:0.25s">Deploy</li><li style="--d:0.5s">Configure</li><li style="--d:0.75s">Verify coverage</li><li style="--d:1.0s">Support</li></ol></details>
+<details class="card case"><summary><span class="tag">Investigation</span><h3>Active Directory attack</h3></summary><p>Correlated rogue account creation, Kerberoasting and authentication coercion, then drafted the incident notification.</p><ol class="flow"><li style="--d:0.0s">Detect</li><li style="--d:0.25s">Correlate</li><li style="--d:0.5s">Scope</li><li style="--d:0.75s">Notify</li></ol></details>
+<details class="card case"><summary><span class="tag">Hardening</span><h3>Attack surface reduction rollout</h3></summary><p>Deployed ASR rules through Intune, using Advanced Hunting to assess impact before approved blocking.</p><ol class="flow"><li style="--d:0.0s">Audit</li><li style="--d:0.25s">Pilot</li><li style="--d:0.5s">Review impact</li><li style="--d:0.75s">Approve</li><li style="--d:1.0s">Block</li></ol></details>
+<details class="card case"><summary><span class="tag">Identity attack</span><h3>AiTM phishing and token theft</h3></summary><p>Work on cases where attackers aim to steal session cookies and get past MFA.</p><ol class="flow"><li style="--d:0.0s">Check sign-ins</li><li style="--d:0.25s">Revoke sessions</li><li style="--d:0.5s">Reset credentials</li><li style="--d:0.75s">Review MFA and inbox rules</li></ol></details>
+<details class="card case"><summary><span class="tag">Incident response</span><h3>Ransomware</h3></summary><p>Work on ransomware cases, with the focus on early containment and safe recovery.</p><ol class="flow"><li style="--d:0.0s">Detect</li><li style="--d:0.25s">Isolate</li><li style="--d:0.5s">Preserve evidence</li><li style="--d:0.75s">Eradicate</li><li style="--d:1.0s">Recover</li></ol></details>
+<details class="card case"><summary><span class="tag">Email threat</span><h3>Business email compromise</h3></summary><p>Work on mailbox takeover and email fraud cases.</p><ol class="flow"><li style="--d:0.0s">Check sign-ins</li><li style="--d:0.25s">Review rules and forwarding</li><li style="--d:0.5s">Contain account</li><li style="--d:0.75s">Notify client</li></ol></details>
+<details class="card case"><summary><span class="tag">Email troubleshooting</span><h3>SPF, DKIM and DMARC mail rejection</h3></summary><p>Investigated a mail rejection caused by DMARC alignment failure, reviewing the sending services and SPF lookup limits, then advised on the fix.</p><ol class="flow"><li style="--d:0.0s">Read the rejection</li><li style="--d:0.25s">Check SPF, DKIM and DMARC</li><li style="--d:0.5s">Trace sending services</li><li style="--d:0.75s">Advise fix</li></ol></details>
+<details class="card case"><summary><span class="tag">Vulnerable driver</span><h3>Bring-your-own-vulnerable-driver alert</h3></summary><p>Traced a recurring Defender detection for the WinRing0 driver to bundled hardware software and explained the risk.</p><ol class="flow"><li style="--d:0.0s">Review alert</li><li style="--d:0.25s">Identify driver</li><li style="--d:0.5s">Find source software</li><li style="--d:0.75s">Explain risk</li></ol></details>
+<details class="card case"><summary><span class="tag">EDR triage</span><h3>SentinelOne behavioural detections</h3></summary><p>Assess behavioural alerts to separate real threats from false positives before deciding on containment.</p><ol class="flow"><li style="--d:0.0s">Review process activity</li><li style="--d:0.25s">Validate</li><li style="--d:0.5s">Contain or release</li><li style="--d:0.75s">Document</li></ol></details>
+<details class="card case"><summary><span class="tag">Automation</span><h3>Entra ID application ownership</h3></summary><p>Used PowerShell and Microsoft Graph to assign owners to enterprise applications in batches, skipping owners already assigned.</p><ol class="flow"><li style="--d:0.0s">Match app IDs</li><li style="--d:0.25s">Batch</li><li style="--d:0.5s">Skip existing</li><li style="--d:0.75s">Assign owners</li></ol></details>
+<details class="card case"><summary><span class="tag">Health check</span><h3>Tenable agent coverage</h3></summary><p>Check that agents are scanning and find devices missing coverage.</p><ol class="flow"><li style="--d:0.0s">Compare device inventory</li><li style="--d:0.25s">Find gaps</li><li style="--d:0.5s">Validate scans</li><li style="--d:0.75s">Follow up</li></ol></details>
+</div>
+</section>
+
+<section id="experience" class="reveal">
+  <h2>Experience</h2>
+  <div class="job"><h3>Security Operations Engineer (L2 SOC), Brennan IT</h3><p>Nov 2021 to present</p>
+    <ul><li>Subject-matter expert for SentinelOne, Tenable, KnowBe4 and ThreatLocker.</li><li>SOC representative on the Global Major Incident Management team.</li><li>Best Performer Award 2026.</li></ul></div>
+  <div class="job"><h3>Project Engineer, Cybersecurity, Wipro Technologies</h3><p>Jan 2019 to Nov 2021</p>
+    <ul><li>SOC monitoring, incident triage and vulnerability reporting.</li><li>Built Power BI and Power Automate reporting workflows.</li></ul></div>
+</section>
+
+<section id="skills" class="reveal">
+  <h2>Skills and tools</h2>
+  <ul class="tags"><li>Microsoft Sentinel</li><li>Splunk</li><li>Securonix</li><li>AlienVault</li><li>ArcSight</li><li>SentinelOne</li><li>Defender for Endpoint</li><li>CrowdStrike Falcon</li><li>Sophos</li><li>Tenable</li><li>Nessus</li><li>Burp Suite</li><li>Nmap</li><li>Metasploit</li><li>Mimecast</li><li>Proofpoint</li><li>KnowBe4</li><li>ThreatLocker</li><li>Airlock Digital</li><li>BeyondTrust PAM</li><li>FortiGate (L1)</li><li>Check Point (L1)</li><li>Azure</li><li>AWS GuardDuty</li><li>PowerShell</li></ul>
+</section>
+
+<section class="reveal">
+  <h2>Certifications</h2>
+  <ul class="tags"><li>Microsoft SC-200</li><li>EC-Council C|HFI</li><li>Ethical Hacking Essentials</li><li>Netskope Cloud Security Specialist</li><li>Zscaler ZCCA-IA and ZCCA-PA</li><li>Fortinet NSE 1 and 2</li><li>Acalvio ShadowPlex</li></ul>
+</section>
+
+<footer id="contact">
+  <h2>Contact</h2>
+  <p><a href="mailto:fayasdrive1@gmail.com">fayasdrive1@gmail.com</a></p>
+  <p><a href="https://linkedin.com/in/fayas-ummer-m-6a2b0a1b5" target="_blank" rel="noopener">LinkedIn profile</a></p>
+</footer>
+</div>
+<script>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still){
+  document.documentElement.className='js';
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(s=>io.observe(s));
+  const roles=['Security Operations Engineer','Incident responder','Threat hunter','Vulnerability management'],el=document.getElementById('type');
+  let r=0,i=0,d=1;
+  (function type(){
+    i+=d;el.textContent=roles[r].slice(0,i)+'_';
+    let wait=d>0?70:35;
+    if(i===roles[r].length){d=-1;wait=1600}
+    else if(i===0){d=1;r=(r+1)%roles.length}
+    setTimeout(type,wait);
+  })();
+  const c=document.getElementById('net'),x=c.getContext('2d');
+  let pts=[];
+  function size(){c.width=innerWidth;c.height=innerHeight;pts=Array.from({length:Math.min(70,innerWidth/18)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,a:Math.random()-.5,b:Math.random()-.5}))}
+  addEventListener('resize',size);size();
+  (function draw(){
+    x.clearRect(0,0,c.width,c.height);x.fillStyle='#3fe0ff';
+    pts.forEach((p,n)=>{
+      p.x+=p.a*.5;p.y+=p.b*.5;
+      if(p.x<0||p.x>c.width)p.a*=-1;
+      if(p.y<0||p.y>c.height)p.b*=-1;
+      x.fillRect(p.x,p.y,2,2);
+      for(const q of pts.slice(n+1)){const h=Math.hypot(p.x-q.x,p.y-q.y);if(h<120){x.strokeStyle=`rgba(63,224,255,${1-h/120})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+    });
+    requestAnimationFrame(draw);
+  })();
+}
+</script>
+</body>
+</html>
